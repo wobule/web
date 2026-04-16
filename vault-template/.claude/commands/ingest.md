@@ -1,9 +1,10 @@
 ---
-description: 把新資料從 raw-sources/ 編譯進 wiki
+description: 把新資料從 raw-sources/ 或 clippings/ 編譯進 wiki
 argument-hint: <檔名或路徑>
 ---
 
-我剛把新資料放進 `raw-sources/$ARGUMENTS`(若 $ARGUMENTS 為空,請列出 raw-sources/ 內最近修改的檔案請我選)。
+我剛放了新資料。檔案可能在 `raw-sources/$ARGUMENTS` 或 `clippings/$ARGUMENTS`。
+若 $ARGUMENTS 為空,請列出 `raw-sources/` 和 `clippings/` 內最近修改的檔案請我選。
 
 請依 `CLAUDE.md` 的工作流處理:
 
@@ -18,4 +19,4 @@ argument-hint: <檔名或路徑>
 7. **追加 `log.md`**:`## [今日日期] ingest | <資料標題>` + 動到的檔案清單
 8. **回報**:列出你新建、修改的所有檔案;標出需要我決定的事項
 
-注意:不要動 `raw-sources/` 內的檔案;不要 `git commit`。
+注意:不要動 `raw-sources/` 或 `clippings/` 內的檔案;不要 `git commit`。

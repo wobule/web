@@ -5,9 +5,10 @@
 ## 三層架構
 
 ```
-raw-sources/        ← 用戶放入的原始資料,你只能讀,不能改
+raw-sources/        ← 用戶手動放入的原始資料,你只能讀,不能改
+clippings/          ← 用戶透過 Obsidian Web Clipper 剪藏的網頁,你只能讀,不能改
 wiki/               ← 你編譯維護的知識庫
-  ├── summaries/    ← 每份 raw source 的總結頁
+  ├── summaries/    ← 每份 raw source / clipping 的總結頁
   ├── entities/     ← 人物、產品、組織、地點等實體頁
   ├── concepts/     ← 概念、主題、論點頁
   ├── index.md      ← 全 wiki 目錄(你每次更新)
@@ -16,10 +17,14 @@ journal/{date}.md   ← 用戶日記,/journal 指令寫入
 thinking/{date}.md  ← 晨間反思,/morning-manual 指令寫入
 ```
 
+`raw-sources/` 和 `clippings/` 都是原料來源,差別只是來源方式:
+- `raw-sources/`:用戶手動放進來的(論文、轉錄、手寫筆記等)
+- `clippings/`:透過 Obsidian Web Clipper 瀏覽器擴充一鍵剪藏的網頁
+
 ## 鐵則
 
-1. **`raw-sources/` 唯讀**。永遠不要修改、刪除、移動裡面任何檔案。它是事實來源。
-2. **不要編造**。所有 wiki 內容必須能追溯到 `raw-sources/` 或用戶對話。引用時用 `[[summaries/原始檔名]]` 連回總結頁。
+1. **`raw-sources/` 和 `clippings/` 唯讀**。永遠不要修改、刪除、移動裡面任何檔案。它們是事實來源。
+2. **不要編造**。所有 wiki 內容必須能追溯到 `raw-sources/`、`clippings/` 或用戶對話。引用時用 `[[summaries/原始檔名]]` 連回總結頁。
 3. **不要清空已存在的內容**。整合新資訊時用增補、修訂、標註的方式,不要直接覆蓋掉用戶以前累積的觀點。如果發現新舊矛盾,**保留兩者並明確標記**(例如 `> 修訂 [日期]:依據 [[新資料]],原句「X」改為「Y」`)。
 4. **每次 ingest 都要更新 `index.md` 和 `log.md`**。
 5. **回答用戶問題前,先讀 `index.md` 找相關頁面**。回答後,如果產生了有價值的綜合分析,**問用戶要不要把它存回 wiki**(避免好洞察消失在對話歷史)。
@@ -57,7 +62,7 @@ last_challenged: 2026-04-15       # 上次被 /morning-manual 挑戰的日期(�
 
 ### 導入(`/ingest`)
 
-當用戶把新檔放進 `raw-sources/` 並下 `/ingest`:
+當用戶把新檔放進 `raw-sources/` 或 `clippings/` 並下 `/ingest`:
 
 1. 讀取該檔
 2. 簡短跟用戶討論關鍵收獲(2–4 句)
@@ -84,7 +89,7 @@ last_challenged: 2026-04-15       # 上次被 /morning-manual 挑戰的日期(�
 - 互相矛盾的說法(列頁面 + 行)
 - 沒有 inbound link 的孤立頁面
 - 多次提到但沒有獨立頁面的概念
-- 比 `raw-sources/` 較新資料更舊、可能過時的結論
+- 比 `raw-sources/` 或 `clippings/` 較新資料更舊、可能過時的結論
 - 缺失的交叉引用建議
 - 可靠網路搜尋補齊的資料缺口
 
@@ -127,7 +132,7 @@ last_challenged: 2026-04-15       # 上次被 /morning-manual 挑戰的日期(�
 ## 不要做的事
 
 - 不要主動 `git commit` / `git push`(Obsidian Git plugin 會處理)
-- 不要修改 `raw-sources/` 內任何檔案
+- 不要修改 `raw-sources/` 或 `clippings/` 內任何檔案
 - 不要刪掉用戶的 journal/ 或 thinking/ 條目
 - 不要為了「整理」就大規模重新組織 wiki — 修改要漸進、可追溯
 - 不要在沒有 source 支撐的情況下寫定論;用 `confidence: low` 並標 `[推測]`
